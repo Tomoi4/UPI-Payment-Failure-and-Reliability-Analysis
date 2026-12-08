@@ -1,0 +1,48 @@
+table dim_bank
+	lineageTag: 9af258ff-5a81-48ef-a9c3-d7f9073bdd4d
+
+	column bank_id
+		dataType: string
+		lineageTag: db7d8e33-a50d-4ee9-8fbd-cadd31c8dff8
+		summarizeBy: none
+		sourceColumn: bank_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column participant_role
+		dataType: string
+		lineageTag: 9883c38b-1007-4352-ae25-e53bb8972e86
+		summarizeBy: none
+		sourceColumn: participant_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name_key
+		dataType: string
+		lineageTag: d5eee278-c64d-44b9-8e1a-85d5ef52d342
+		summarizeBy: none
+		sourceColumn: bank_name_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name_standardized
+		dataType: string
+		lineageTag: 4589303a-fd52-4877-8a8b-ca7fcee0680d
+		summarizeBy: none
+		sourceColumn: bank_name_standardized
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_bank = m
+		mode: import
+		source =
+				let
+				    Source = UPI_Model[dim_bank],
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"participant_role", type text}, {"bank_name_key", type text}, {"bank_name_standardized", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

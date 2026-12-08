@@ -1,0 +1,60 @@
+relationship f956b207-9dcd-438c-85ae-1fd4d101b597
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_month.reporting_date
+	toColumn: LocalDateTable_e3c3a8c2-3be5-408c-b27a-ba2adbef0aec.Date
+
+relationship 13cac4b7-69e8-4e87-b10c-2b314821f017
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_remitter_performance.reporting_period
+	toColumn: LocalDateTable_fd3de708-29e6-4b89-8b8c-ec2403b95c2c.Date
+
+relationship 2646c6e3-165a-4006-a1ee-2fec0b706428
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_remitter_performance.reporting_date
+	toColumn: LocalDateTable_a708b4b1-83b2-4e28-a259-64ebed4c3674.Date
+
+relationship a85bb3e8-9dc8-4467-8df1-13aea2e2cf0e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_beneficiary_performance.reporting_period
+	toColumn: LocalDateTable_fb09152e-4af3-4b38-a1f4-e8f13573acef.Date
+
+relationship c371c6d1-03b8-4eb7-ae70-8eecbd8b86ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_beneficiary_performance.reporting_date
+	toColumn: LocalDateTable_3e5bbbe4-f40c-4bc5-82a7-fb0dbb06f40e.Date
+
+relationship 734ae3ca-34ba-47fb-9233-fbbad7dac791
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_national_monthly_statistics.source_month_label
+	toColumn: LocalDateTable_c4d0ca2a-11ca-42cc-92e8-ef25daedf814.Date
+
+relationship bcca6439-337a-451d-a04a-b7cb949dba55
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_national_monthly_statistics.reporting_period
+	toColumn: LocalDateTable_78e7ff8e-b897-4970-9d7c-760f886666a0.Date
+
+relationship 10f1f841-b948-4b92-96d3-054af33c9160
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_national_monthly_statistics.reporting_date
+	toColumn: LocalDateTable_d668fecb-8107-4a26-a304-28ad6ba74c3c.Date
+
+relationship AutoDetected_9bb8f430-2676-497a-9a4e-4627ac2f8dd3
+	fromColumn: fact_remitter_performance.month_key
+	toColumn: dim_month.month_key
+
+relationship AutoDetected_10a6bd14-5875-42c4-ba79-67e22df54626
+	fromColumn: fact_beneficiary_performance.month_key
+	toColumn: dim_month.month_key
+
+relationship AutoDetected_cb156af1-16c4-43c1-84c7-b3ac54e3b457
+	fromColumn: fact_national_monthly_statistics.month_key
+	toColumn: dim_month.month_key
+
+relationship AutoDetected_86e01ffc-0d6d-4e25-b1d9-f0b33a9e4ed2
+	fromColumn: fact_remitter_performance.bank_id
+	toColumn: dim_bank.bank_id
+
+relationship AutoDetected_5b50d867-86a2-46f4-930a-99c59b12afe9
+	fromColumn: fact_beneficiary_performance.bank_id
+	toColumn: dim_bank.bank_id
+

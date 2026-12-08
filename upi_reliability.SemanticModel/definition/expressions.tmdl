@@ -1,0 +1,252 @@
+expression UPI_Model =
+		// Power Query fallback for the validated cleaned CSVs.
+		// Create a blank query named UPI_CSV_Model, paste this code in Advanced Editor,
+		// then create five reference queries using UPI_CSV_Model[dim_month], etc.
+		// MySQL Import is preferred when Power BI Desktop and its connector are available.
+		let
+		    ProjectRoot = "E:\Projects\UPI_Payment_Analytics",
+		
+		    ReadCsv = (FileName as text) as table =>
+		        let
+		            Csv = Csv.Document(
+		                File.Contents(
+		                    ProjectRoot & "\data\processed\" & FileName
+		                ),
+		                [
+		                    Delimiter = ",",
+		                    Encoding = 65001,
+		                    QuoteStyle = QuoteStyle.Csv
+		                ]
+		            ),
+		            Headers = Table.PromoteHeaders(
+		                Csv,
+		                [PromoteAllScalars = true]
+		            )
+		        in
+		            Headers,
+		
+		    RemitterRaw = ReadCsv("remitter_cleaned.csv"),
+		    Remitter = Table.TransformColumnTypes(
+		        RemitterRaw,
+		        {
+		            {"source_row_number", Int64.Type},
+		            {"bank_rank", Int64.Type},
+		            {"reporting_date", type date},
+		            {"calendar_year", Int64.Type},
+		            {"calendar_month", Int64.Type},
+		            {"total_volume_mn", type number},
+		            {"approved_percent", type number},
+		            {"business_declined_percent", type number},
+		            {"technical_declined_percent", type number},
+		            {"debit_reversal_count_mn", type number},
+		            {"debit_reversal_success_percent", type number},
+		            {"primary_percentage_sum_pct", type number},
+		            {"estimated_approved_transactions_mn", type number},
+		            {"estimated_business_declined_transactions_mn", type number},
+		            {"estimated_technical_declined_transactions_mn", type number}
+		        },
+		        "en-US"
+		    ),
+		
+		    BeneficiaryRaw = ReadCsv("beneficiary_cleaned.csv"),
+		    Beneficiary = Table.TransformColumnTypes(
+		        BeneficiaryRaw,
+		        {
+		            {"source_row_number", Int64.Type},
+		            {"bank_rank", Int64.Type},
+		            {"reporting_date", type date},
+		            {"calendar_year", Int64.Type},
+		            {"calendar_month", Int64.Type},
+		            {"total_volume_mn", type number},
+		            {"approved_percent", type number},
+		            {"business_declined_percent", type number},
+		            {"technical_declined_percent", type number},
+		            {"deemed_approved_percent", type number},
+		            {"primary_percentage_sum_pct", type number},
+		            {"estimated_approved_transactions_mn", type number},
+		            {"estimated_business_declined_transactions_mn", type number},
+		            {"estimated_technical_declined_transactions_mn", type number},
+		            {"estimated_deemed_approved_transactions_mn", type number}
+		        },
+		        "en-US"
+		    ),
+		
+		    NationalRaw = ReadCsv("national_cleaned.csv"),
+		    National = Table.TransformColumnTypes(
+		        NationalRaw,
+		        {
+		            {"source_row_number", Int64.Type},
+		            {"reporting_date", type date},
+		            {"calendar_year", Int64.Type},
+		            {"calendar_month", Int64.Type},
+		            {"banks_live_on_upi", Int64.Type},
+		            {"upi_volume_mn", type number},
+		            {"upi_value_crore", type number}
+		        },
+		        "en-US"
+		    ),
+		
+		    ReviewWorkbook = Excel.Workbook(
+		        File.Contents(
+		            ProjectRoot & "\data\interim\upi_phase3_statistical_analysis.xlsx"
+		        ),
+		        null,
+		        true
+		    ),
+		    ReviewSheet = ReviewWorkbook{
+		        [Item = "Reversal Monthly", Kind = "Sheet"]
+		    }[Data],
+		    ReviewHeaders = Table.PromoteHeaders(
+		        ReviewSheet,
+		        [PromoteAllScalars = true]
+		    ),
+		    ReviewRows = Table.SelectRows(
+		        ReviewHeaders,
+		        each [reversal_kpi_status] = "review_statistical_month_outlier"
+		    ),
+		    ReviewPeriods = List.Buffer(
+		        List.Transform(ReviewRows[reporting_period], each Text.From(_))
+		    ),
+		
+		    RemitterMonthKey = Table.AddColumn(
+		        Remitter,
+		        "month_key",
+		        each Text.From([reporting_period]),
+		        type text
+		    ),
+		    RemitterBankId = Table.AddColumn(
+		        RemitterMonthKey,
+		        "bank_id",
+		        each [participant_role] & "|" & [bank_name_key],
+		        type text
+		    ),
+		    RemitterReviewFlag = Table.AddColumn(
+		        RemitterBankId,
+		        "reversal_month_review",
+		        each List.Contains(ReviewPeriods, [month_key]),
+		        type logical
+		    ),
+		    RemitterCountUnitFlag = Table.AddColumn(
+		        RemitterReviewFlag,
+		        "reversal_count_unit_invalid",
+		        each
+		            if [debit_reversal_count_mn_raw] = null then
+		                false
+		            else
+		                Text.Contains(
+		                    Text.From([debit_reversal_count_mn_raw]),
+		                    "%"
+		                ),
+		        type logical
+		    ),
+		    RemitterQualityText = Table.AddColumn(
+		        RemitterCountUnitFlag,
+		        "quality_flags_text",
+		        each
+		            Text.Combine(
+		                List.Combine(
+		                    {
+		                        if [reversal_month_review] then
+		                            {"reversal_success_month_iqr_outlier"}
+		                        else
+		                            {},
+		                        if [reversal_count_unit_invalid] then
+		                            {"reversal_count_has_unexpected_percent_symbol"}
+		                        else
+		                            {}
+		                    }
+		                ),
+		                "|"
+		            ),
+		        type text
+		    ),
+		
+		    BeneficiaryMonthKey = Table.AddColumn(
+		        Beneficiary,
+		        "month_key",
+		        each Text.From([reporting_period]),
+		        type text
+		    ),
+		    BeneficiaryBankId = Table.AddColumn(
+		        BeneficiaryMonthKey,
+		        "bank_id",
+		        each [participant_role] & "|" & [bank_name_key],
+		        type text
+		    ),
+		
+		    NationalMonthKey = Table.AddColumn(
+		        National,
+		        "month_key",
+		        each Text.From([reporting_period]),
+		        type text
+		    ),
+		
+		    MonthColumns = Table.SelectColumns(
+		        NationalMonthKey,
+		        {
+		            "month_key",
+		            "reporting_date",
+		            "calendar_year",
+		            "calendar_month",
+		            "financial_year",
+		            "financial_quarter"
+		        }
+		    ),
+		    MonthDistinct = Table.Distinct(MonthColumns, {"month_key"}),
+		    DimMonth = Table.AddColumn(
+		        MonthDistinct,
+		        "month_index",
+		        each Date.Year([reporting_date]) * 12 + Date.Month([reporting_date]),
+		        Int64.Type
+		    ),
+		    DimMonthFiscalYear = Table.AddColumn(
+		        DimMonth,
+		        "financial_year_start_year",
+		        each
+		            Date.Year([reporting_date])
+		                - (if Date.Month([reporting_date]) < 4 then 1 else 0),
+		        Int64.Type
+		    ),
+		
+		    RemitterBanks = Table.SelectColumns(
+		        RemitterBankId,
+		        {
+		            "bank_id",
+		            "participant_role",
+		            "bank_name_key",
+		            "bank_name_standardized"
+		        }
+		    ),
+		    BeneficiaryBanks = Table.SelectColumns(
+		        BeneficiaryBankId,
+		        {
+		            "bank_id",
+		            "participant_role",
+		            "bank_name_key",
+		            "bank_name_standardized"
+		        }
+		    ),
+		    DimBank = Table.Distinct(
+		        Table.Combine({RemitterBanks, BeneficiaryBanks}),
+		        {"bank_id"}
+		    ),
+		
+		    FactNational = NationalMonthKey,
+		    FactRemitter = RemitterQualityText,
+		    FactBeneficiary = BeneficiaryBankId,
+		
+		    Model = [
+		        dim_month = DimMonthFiscalYear,
+		        dim_bank = DimBank,
+		        fact_remitter_performance = FactRemitter,
+		        fact_beneficiary_performance = FactBeneficiary,
+		        fact_national_monthly_statistics = FactNational
+		    ]
+		in
+		    Model
+	lineageTag: 544fa930-55ed-46f7-88a2-f01d50537207
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Record
+

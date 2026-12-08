@@ -1,0 +1,344 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "67ab04bba783162b6534",
+  "position": {
+    "x": 24,
+    "y": 656,
+    "z": 0,
+    "height": 397,
+    "width": 1872,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "reporting_period"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.reporting_period",
+              "nativeQueryRef": "reporting_period",
+              "active": true,
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "bank_name_standardized"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.bank_name_standardized",
+              "nativeQueryRef": "bank_name_standardized",
+              "active": true,
+              "displayName": "Bank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "approved_percent_raw"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.approved_percent_raw",
+              "nativeQueryRef": "approved_percent_raw",
+              "active": true,
+              "displayName": "Source approval"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "primary_percentage_sum_pct"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.primary_percentage_sum_pct",
+              "nativeQueryRef": "primary_percentage_sum_pct",
+              "active": true,
+              "displayName": "Source rate sum"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "primary_percentage_sum_status"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.primary_percentage_sum_status",
+              "nativeQueryRef": "primary_percentage_sum_status",
+              "active": true,
+              "displayName": "Validation status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "source_filename"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.source_filename",
+              "nativeQueryRef": "source_filename",
+              "active": true,
+              "displayName": "Source file"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "source_row_number"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.source_row_number",
+              "nativeQueryRef": "source_row_number",
+              "active": true,
+              "displayName": "Source row"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_beneficiary_performance"
+                  }
+                },
+                "Property": "reporting_period"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_beneficiary_performance"
+                  }
+                },
+                "Property": "source_row_number"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EFF8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Beneficiary primary-rate exceptions'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2f50fdbe185907a6dee9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_beneficiary_performance"
+              }
+            },
+            "Property": "primary_percentage_sum_status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_beneficiary_performance",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "primary_percentage_sum_status"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'within_rounding_tolerance'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

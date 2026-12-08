@@ -1,0 +1,341 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4303628ede8ec840cfd8",
+  "position": {
+    "x": 24,
+    "y": 664,
+    "z": 0,
+    "height": 181,
+    "width": 1872,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "bank_name_standardized"
+                }
+              },
+              "queryRef": "fact_remitter_performance.bank_name_standardized",
+              "nativeQueryRef": "bank_name_standardized",
+              "displayName": "Bank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "reporting_period"
+                }
+              },
+              "queryRef": "fact_remitter_performance.reporting_period",
+              "nativeQueryRef": "reporting_period",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "bank_rank"
+                }
+              },
+              "queryRef": "fact_remitter_performance.bank_rank",
+              "nativeQueryRef": "bank_rank",
+              "displayName": "Source rank"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Remitter Volume-Weighted Approval"
+                }
+              },
+              "queryRef": "_Measures.Remitter Volume-Weighted Approval",
+              "nativeQueryRef": "Remitter Volume-Weighted Approval",
+              "displayName": "Approval"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Remitter Volume-Weighted Technical Decline"
+                }
+              },
+              "queryRef": "_Measures.Remitter Volume-Weighted Technical Decline",
+              "nativeQueryRef": "Remitter Volume-Weighted Technical Decline",
+              "displayName": "Technical decline"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Remitter Gap to Monthly Benchmark (pp)"
+                }
+              },
+              "queryRef": "_Measures.Remitter Gap to Monthly Benchmark (pp)",
+              "nativeQueryRef": "Remitter Gap to Monthly Benchmark (pp)",
+              "displayName": "Gap to benchmark"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Remitter Estimated Technical Declines (Mn)"
+                }
+              },
+              "queryRef": "_Measures.Remitter Estimated Technical Declines (Mn)",
+              "nativeQueryRef": "Remitter Estimated Technical Declines (Mn)",
+              "displayName": "Est. declines (Mn)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "source_filename"
+                }
+              },
+              "queryRef": "fact_remitter_performance.source_filename",
+              "nativeQueryRef": "source_filename",
+              "displayName": "Source file"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "source_row_number"
+                }
+              },
+              "queryRef": "fact_remitter_performance.source_row_number",
+              "nativeQueryRef": "source_row_number",
+              "displayName": "Source row"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "quality_flags_text"
+                }
+              },
+              "queryRef": "fact_remitter_performance.quality_flags_text",
+              "nativeQueryRef": "quality_flags_text",
+              "displayName": "Quality status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_remitter_performance"
+                  }
+                },
+                "Property": "reporting_period"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_remitter_performance"
+                  }
+                },
+                "Property": "bank_rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EFF8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Remitter bank observations and source records'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

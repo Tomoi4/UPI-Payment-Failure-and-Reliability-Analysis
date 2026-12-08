@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4bd91642885ee3223fc9",
+  "position": {
+    "x": 24,
+    "y": 676,
+    "z": 0,
+    "height": 380,
+    "width": 1872,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bank"
+                    }
+                  },
+                  "Property": "bank_name_standardized"
+                }
+              },
+              "queryRef": "dim_bank.bank_name_standardized",
+              "nativeQueryRef": "bank_name_standardized",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "reporting_period"
+                }
+              },
+              "queryRef": "fact_remitter_performance.reporting_period",
+              "nativeQueryRef": "reporting_period",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "debit_reversal_count_mn"
+                }
+              },
+              "queryRef": "fact_remitter_performance.debit_reversal_count_mn",
+              "nativeQueryRef": "debit_reversal_count_mn",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "debit_reversal_success_percent"
+                }
+              },
+              "queryRef": "fact_remitter_performance.debit_reversal_success_percent",
+              "nativeQueryRef": "debit_reversal_success_percent",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Observed-Valid Reversal Rows"
+                }
+              },
+              "queryRef": "_Measures.Observed-Valid Reversal Rows",
+              "nativeQueryRef": "Observed-Valid Reversal Rows",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "source_filename"
+                }
+              },
+              "queryRef": "fact_remitter_performance.source_filename",
+              "nativeQueryRef": "source_filename",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "source_row_number"
+                }
+              },
+              "queryRef": "fact_remitter_performance.source_row_number",
+              "nativeQueryRef": "source_row_number",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_remitter_performance"
+                    }
+                  },
+                  "Property": "quality_flags_text"
+                }
+              },
+              "queryRef": "fact_remitter_performance.quality_flags_text",
+              "nativeQueryRef": "quality_flags_text",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reversal Bank Table'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EFF8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

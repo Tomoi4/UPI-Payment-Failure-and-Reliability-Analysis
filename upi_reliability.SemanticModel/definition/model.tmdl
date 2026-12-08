@@ -1,0 +1,33 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["UPI_Model","dim_month","dim_bank","fact_remitter_performance","fact_beneficiary_performance","fact_national_monthly_statistics","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table dim_month
+ref table DateTableTemplate_47c5e2b2-117c-48ba-b29e-06195e3c3e2e
+ref table LocalDateTable_e3c3a8c2-3be5-408c-b27a-ba2adbef0aec
+ref table dim_bank
+ref table fact_remitter_performance
+ref table LocalDateTable_fd3de708-29e6-4b89-8b8c-ec2403b95c2c
+ref table LocalDateTable_a708b4b1-83b2-4e28-a259-64ebed4c3674
+ref table fact_beneficiary_performance
+ref table LocalDateTable_fb09152e-4af3-4b38-a1f4-e8f13573acef
+ref table LocalDateTable_3e5bbbe4-f40c-4bc5-82a7-fb0dbb06f40e
+ref table fact_national_monthly_statistics
+ref table LocalDateTable_c4d0ca2a-11ca-42cc-92e8-ef25daedf814
+ref table LocalDateTable_78e7ff8e-b897-4970-9d7c-760f886666a0
+ref table LocalDateTable_d668fecb-8107-4a26-a304-28ad6ba74c3c
+ref table _Measures
+
+ref cultureInfo en-IN
+

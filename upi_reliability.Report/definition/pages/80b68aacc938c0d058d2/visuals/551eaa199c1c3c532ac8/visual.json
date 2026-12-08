@@ -1,0 +1,371 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "551eaa199c1c3c532ac8",
+  "position": {
+    "x": 25,
+    "y": 865,
+    "z": 0,
+    "height": 180,
+    "width": 1872.5,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "bank_name_standardized"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.bank_name_standardized",
+              "nativeQueryRef": "bank_name_standardized",
+              "displayName": "Bank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "reporting_period"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.reporting_period",
+              "nativeQueryRef": "reporting_period",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "bank_rank"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.bank_rank",
+              "nativeQueryRef": "bank_rank",
+              "displayName": "Source rank"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Beneficiary Volume-Weighted Approval"
+                }
+              },
+              "queryRef": "_Measures.Beneficiary Volume-Weighted Approval",
+              "nativeQueryRef": "Beneficiary Volume-Weighted Approval",
+              "displayName": "Approval"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Beneficiary Volume-Weighted Technical Decline"
+                }
+              },
+              "queryRef": "_Measures.Beneficiary Volume-Weighted Technical Decline",
+              "nativeQueryRef": "Beneficiary Volume-Weighted Technical Decline",
+              "displayName": "Technical decline"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Beneficiary Gap to Monthly Benchmark (pp)"
+                }
+              },
+              "queryRef": "_Measures.Beneficiary Gap to Monthly Benchmark (pp)",
+              "nativeQueryRef": "Beneficiary Gap to Monthly Benchmark (pp)",
+              "displayName": "Gap to benchmark"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Beneficiary Estimated Technical Declines (Mn)"
+                }
+              },
+              "queryRef": "_Measures.Beneficiary Estimated Technical Declines (Mn)",
+              "nativeQueryRef": "Beneficiary Estimated Technical Declines (Mn)",
+              "displayName": "Est. declines (Mn)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "source_filename"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.source_filename",
+              "nativeQueryRef": "source_filename",
+              "displayName": "Source file"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "source_row_number"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.source_row_number",
+              "nativeQueryRef": "source_row_number",
+              "displayName": "Source row"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_beneficiary_performance"
+                    }
+                  },
+                  "Property": "primary_percentage_sum_status"
+                }
+              },
+              "queryRef": "fact_beneficiary_performance.primary_percentage_sum_status",
+              "nativeQueryRef": "primary_percentage_sum_status",
+              "displayName": "Quality status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_beneficiary_performance"
+                  }
+                },
+                "Property": "reporting_period"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_beneficiary_performance"
+                  }
+                },
+                "Property": "bank_rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EFF8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "261.99459906523384D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_beneficiary_performance.primary_percentage_sum_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104.00001453219062D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_beneficiary_performance.source_row_number"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Beneficiary bank observations and source records'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17365D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

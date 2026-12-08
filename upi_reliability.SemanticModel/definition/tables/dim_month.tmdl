@@ -1,0 +1,94 @@
+table dim_month
+	lineageTag: eac6b6e9-e92e-4bb8-8572-dbab889e9211
+
+	column month_key
+		dataType: string
+		lineageTag: 15c6abcc-c68f-47e5-b552-d3d723bf3d75
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 76970e8f-4aa6-414a-83da-8f227b15a075
+		summarizeBy: none
+		sourceColumn: reporting_date
+
+		variation Variation
+			isDefault
+			relationship: f956b207-9dcd-438c-85ae-1fd4d101b597
+			defaultHierarchy: LocalDateTable_e3c3a8c2-3be5-408c-b27a-ba2adbef0aec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: e5cf466e-3669-4996-b797-4d5d826a30a7
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_month
+		dataType: int64
+		formatString: 0
+		lineageTag: e5f0f690-af9c-4802-b183-2d9b59a6a73f
+		summarizeBy: sum
+		sourceColumn: calendar_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: a0b3fe98-db03-4ca9-b338-e299f36d1127
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_quarter
+		dataType: string
+		lineageTag: 9dee72d4-7333-4873-9eb2-19ceea56b01b
+		summarizeBy: none
+		sourceColumn: financial_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e6dc2ae-5785-4273-8d41-c4215b4ffdac
+		summarizeBy: sum
+		sourceColumn: month_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year_start_year
+		dataType: int64
+		formatString: 0
+		lineageTag: f57268a4-90a7-4206-a627-113421603613
+		summarizeBy: sum
+		sourceColumn: financial_year_start_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = UPI_Model[dim_month],
+				    #"Changed Type" = UPI_Model[dim_month],
+				    #"Changed Type1" = UPI_Model[dim_month],
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"financial_year", type text}, {"financial_quarter", type text}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

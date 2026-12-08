@@ -1,0 +1,421 @@
+table fact_remitter_performance
+	lineageTag: 02f7cc16-afa8-4cde-94c9-39f3b2c1fda6
+
+	column source_filename
+		dataType: string
+		lineageTag: c779f146-52a4-4233-9b35-5a47a52d530a
+		summarizeBy: none
+		sourceColumn: source_filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f0533ecd-8e9c-461c-87b0-0cfef37479b7
+		summarizeBy: sum
+		sourceColumn: source_row_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_record_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 72365359-f8bc-40d9-9490-80976015e822
+		summarizeBy: sum
+		sourceColumn: source_record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_rank_raw
+		dataType: string
+		lineageTag: a0e31b70-f668-48ee-89e7-4760b67d2284
+		summarizeBy: none
+		sourceColumn: bank_rank_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 8944e3ab-25eb-4013-9b2f-7c31a800941e
+		summarizeBy: sum
+		sourceColumn: bank_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name_original
+		dataType: string
+		lineageTag: 5c0b55b5-d821-45fe-a012-44400e2132b1
+		summarizeBy: none
+		sourceColumn: bank_name_original
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name_standardized
+		dataType: string
+		lineageTag: 2cc4b9aa-39de-4add-bcac-0bfa19cff5c1
+		summarizeBy: none
+		sourceColumn: bank_name_standardized
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name_key
+		dataType: string
+		lineageTag: 62f3f28b-42fa-4127-8dce-9c1ec8302bea
+		summarizeBy: none
+		sourceColumn: bank_name_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 0618a221-2455-488b-ab51-735487f62390
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_tab
+		dataType: string
+		lineageTag: e2353168-8ec6-4c06-9302-57ba5ed81c8a
+		summarizeBy: none
+		sourceColumn: source_tab
+
+		annotation SummarizationSetBy = Automatic
+
+	column participant_role
+		dataType: string
+		lineageTag: 6a5c6847-c312-40cc-8ca2-00d1629adff2
+		summarizeBy: none
+		sourceColumn: participant_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_year_raw
+		dataType: string
+		lineageTag: aff3f0a2-a203-4c28-8ff7-58b8fa71297a
+		summarizeBy: none
+		sourceColumn: reporting_year_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ce00d0b6-2d32-4d95-9195-cdc82caf143c
+		summarizeBy: sum
+		sourceColumn: reporting_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_month_raw
+		dataType: string
+		lineageTag: 352d8dbc-57f9-4d18-a7ab-b0fc69e0575a
+		summarizeBy: none
+		sourceColumn: reporting_month_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_period
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79f31a50-8821-497e-95b9-ddb17346940f
+		summarizeBy: none
+		sourceColumn: reporting_period
+
+		variation Variation
+			isDefault
+			relationship: 13cac4b7-69e8-4e87-b10c-2b314821f017
+			defaultHierarchy: LocalDateTable_fd3de708-29e6-4b89-8b8c-ec2403b95c2c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reporting_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a62a3ac-5f6a-4d46-965f-69813d2a3f04
+		summarizeBy: none
+		sourceColumn: reporting_date
+
+		variation Variation
+			isDefault
+			relationship: 2646c6e3-165a-4006-a1ee-2fec0b706428
+			defaultHierarchy: LocalDateTable_a708b4b1-83b2-4e28-a259-64ebed4c3674.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9af1a81f-8235-4459-9c15-6b9f6cf4a7d2
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 08961cbc-fbbd-4a09-bf92-8af689885be1
+		summarizeBy: sum
+		sourceColumn: calendar_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 3f63ed44-0481-4787-8620-ccfa96f822c2
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_quarter
+		dataType: string
+		lineageTag: 602ed61b-8fcf-4d6d-92c9-768255999bba
+		summarizeBy: none
+		sourceColumn: financial_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_volume_mn_raw
+		dataType: string
+		lineageTag: 77c929b5-8383-47b2-ab23-7a57f1674f55
+		summarizeBy: none
+		sourceColumn: total_volume_mn_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_volume_mn
+		dataType: double
+		lineageTag: 1b1f8fdb-6853-402b-ab3b-81ca3bcb1c0b
+		summarizeBy: sum
+		sourceColumn: total_volume_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column approved_percent_raw
+		dataType: string
+		lineageTag: 78803822-bcbb-4955-9d1b-395277400dfc
+		summarizeBy: none
+		sourceColumn: approved_percent_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_percent
+		dataType: double
+		lineageTag: 32c71ed3-22ef-48fd-9e20-9a6c81cddd4c
+		summarizeBy: sum
+		sourceColumn: approved_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column business_declined_percent_raw
+		dataType: string
+		lineageTag: fda88cd3-f1ca-4ec7-983c-fb861db93a4a
+		summarizeBy: none
+		sourceColumn: business_declined_percent_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_declined_percent
+		dataType: double
+		lineageTag: ad235192-86a4-4ffd-b858-49eef62f16c1
+		summarizeBy: sum
+		sourceColumn: business_declined_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column technical_declined_percent_raw
+		dataType: string
+		lineageTag: bb639b37-203f-4676-b402-893c583a4bc8
+		summarizeBy: none
+		sourceColumn: technical_declined_percent_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column technical_declined_percent
+		dataType: double
+		lineageTag: c52baf5e-a585-4b45-8ccf-0965834cd21e
+		summarizeBy: sum
+		sourceColumn: technical_declined_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debit_reversal_count_mn_raw
+		dataType: string
+		lineageTag: fc6fb238-86b1-4121-b51f-f834e92a5fdc
+		summarizeBy: none
+		sourceColumn: debit_reversal_count_mn_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column debit_reversal_count_mn
+		dataType: double
+		lineageTag: 61a367bb-e7fb-433c-8c9f-49c934f63b22
+		summarizeBy: sum
+		sourceColumn: debit_reversal_count_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column debit_reversal_success_percent_raw
+		dataType: string
+		lineageTag: 7c8141f7-66ea-4992-98d6-34ef92eb4a89
+		summarizeBy: none
+		sourceColumn: debit_reversal_success_percent_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column debit_reversal_success_percent
+		dataType: double
+		lineageTag: e09d7dd5-63d8-48a6-a7f7-0d08f040fc44
+		summarizeBy: sum
+		sourceColumn: debit_reversal_success_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_percentage_sum_pct
+		dataType: double
+		lineageTag: 3e14e686-acf5-4047-ba00-f5bb3de5e3d5
+		summarizeBy: sum
+		sourceColumn: primary_percentage_sum_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_percentage_sum_status
+		dataType: string
+		lineageTag: ea5cffe5-9970-465f-8072-7fab1084340b
+		summarizeBy: none
+		sourceColumn: primary_percentage_sum_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_approved_transactions_mn
+		dataType: double
+		lineageTag: 7b406109-148e-436a-bf6d-0b8996e31e5b
+		summarizeBy: sum
+		sourceColumn: estimated_approved_transactions_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_business_declined_transactions_mn
+		dataType: double
+		lineageTag: b029aa63-ed65-4bf3-8805-2ddeea240aaa
+		summarizeBy: sum
+		sourceColumn: estimated_business_declined_transactions_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_technical_declined_transactions_mn
+		dataType: double
+		lineageTag: e9488b66-d857-4c7f-9fbf-95f18d0d82fc
+		summarizeBy: sum
+		sourceColumn: estimated_technical_declined_transactions_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month_key
+		dataType: string
+		lineageTag: de6fce8e-2c8e-4615-8ccb-9725c09271b7
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_id
+		dataType: string
+		lineageTag: 77b19d28-be38-4a15-a6d4-026a2e9f6340
+		summarizeBy: none
+		sourceColumn: bank_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reversal_month_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1646737c-621d-418f-a28a-3eef8400d93a
+		summarizeBy: none
+		sourceColumn: reversal_month_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column reversal_count_unit_invalid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f93ee29b-cf90-4e0d-b659-a46b86c8f315
+		summarizeBy: none
+		sourceColumn: reversal_count_unit_invalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_flags_text
+		dataType: string
+		lineageTag: b36f5b41-3cde-47e1-a415-241e86fee486
+		summarizeBy: none
+		sourceColumn: quality_flags_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_kpi_eligible =
+			VAR Volume = fact_remitter_performance[total_volume_mn]
+			VAR Approval = fact_remitter_performance[approved_percent]
+			VAR Business = fact_remitter_performance[business_declined_percent]
+			VAR Technical = fact_remitter_performance[technical_declined_percent]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Volume )
+			            && Volume >= 0
+			            && NOT ISBLANK ( Approval )
+			            && Approval >= 0 && Approval <= 100
+			            && NOT ISBLANK ( Business )
+			            && Business >= 0 && Business <= 100
+			            && NOT ISBLANK ( Technical )
+			            && Technical >= 0 && Technical <= 100
+			            && fact_remitter_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance",
+			        1,
+			        0
+			    )
+		dataType: int64
+		formatString: 0
+		lineageTag: 303e8a27-57f2-5411-8413-b87cd5fbd54d
+		summarizeBy: none
+
+	partition fact_remitter_performance = m
+		mode: import
+		source =
+				let
+				    Source = UPI_Model[fact_remitter_performance],
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"source_filename", type text}, {"source_record_id", Int64.Type}, {"bank_rank_raw", type text}, {"bank_name_original", type text}, {"bank_name_standardized", type text}, {"bank_name_key", type text}, {"product_name", type text}, {"source_tab", type text}, {"participant_role", type text}, {"reporting_year_raw", type text}, {"reporting_year", Int64.Type}, {"reporting_month_raw", type text}, {"reporting_period", type date}, {"financial_year", type text}, {"financial_quarter", type text}, {"total_volume_mn_raw", type text}, {"approved_percent_raw", type text}, {"business_declined_percent_raw", type text}, {"technical_declined_percent_raw", type text}, {"debit_reversal_count_mn_raw", type text}, {"debit_reversal_success_percent_raw", type text}, {"primary_percentage_sum_status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

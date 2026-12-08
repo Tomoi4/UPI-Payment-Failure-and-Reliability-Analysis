@@ -1,0 +1,176 @@
+table fact_national_monthly_statistics
+	lineageTag: 1280d832-cdf4-4ac3-a60f-73c8c2929c66
+
+	column source_filename
+		dataType: string
+		lineageTag: 93bbf837-c0e1-4282-a820-47512ba0b4a3
+		summarizeBy: none
+		sourceColumn: source_filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_number
+		dataType: int64
+		formatString: 0
+		lineageTag: bc8ff4ef-25f4-450e-b5df-74f85666f3a9
+		summarizeBy: sum
+		sourceColumn: source_row_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_month_label
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 51662dc7-ccc1-4359-b923-5eb735a62946
+		summarizeBy: none
+		sourceColumn: source_month_label
+
+		variation Variation
+			isDefault
+			relationship: 734ae3ca-34ba-47fb-9233-fbbad7dac791
+			defaultHierarchy: LocalDateTable_c4d0ca2a-11ca-42cc-92e8-ef25daedf814.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reporting_period
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fe1732d1-8e4e-4b8f-baa0-719f8c2647c6
+		summarizeBy: none
+		sourceColumn: reporting_period
+
+		variation Variation
+			isDefault
+			relationship: bcca6439-337a-451d-a04a-b7cb949dba55
+			defaultHierarchy: LocalDateTable_78e7ff8e-b897-4970-9d7c-760f886666a0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reporting_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: faa1539b-8388-4a24-931e-c0dee064499a
+		summarizeBy: none
+		sourceColumn: reporting_date
+
+		variation Variation
+			isDefault
+			relationship: 10f1f841-b948-4b92-96d3-054af33c9160
+			defaultHierarchy: LocalDateTable_d668fecb-8107-4a26-a304-28ad6ba74c3c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a5abf542-56b8-43ec-b988-c0ed97f7525f
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_month
+		dataType: int64
+		formatString: 0
+		lineageTag: a62cb3a7-4514-4174-8119-d9b5be0c2d00
+		summarizeBy: sum
+		sourceColumn: calendar_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 37855b0a-f3d3-4ed3-b648-98d1e0754cbb
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_quarter
+		dataType: string
+		lineageTag: 411488c6-c9bb-4c49-b229-0f061abc0904
+		summarizeBy: none
+		sourceColumn: financial_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column banks_live_on_upi_raw
+		dataType: string
+		lineageTag: 1c74cd81-4037-4a69-be8e-02b94377d385
+		summarizeBy: none
+		sourceColumn: banks_live_on_upi_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column banks_live_on_upi
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dcfc5cf-7912-443e-b305-4ce5f4dd87a8
+		summarizeBy: sum
+		sourceColumn: banks_live_on_upi
+
+		annotation SummarizationSetBy = Automatic
+
+	column upi_volume_mn_raw
+		dataType: string
+		lineageTag: ae1a35d2-34e6-429c-863f-d81ae6629904
+		summarizeBy: none
+		sourceColumn: upi_volume_mn_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column upi_volume_mn
+		dataType: double
+		lineageTag: 2a28123e-dc93-4ded-9ba4-a621bc93f63d
+		summarizeBy: sum
+		sourceColumn: upi_volume_mn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upi_value_crore_raw
+		dataType: string
+		lineageTag: 450c022e-b94d-4cc8-9f9b-c1cead65a99b
+		summarizeBy: none
+		sourceColumn: upi_value_crore_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column upi_value_crore
+		dataType: double
+		lineageTag: 4e43aed2-4381-45ed-b308-b159a6d7aef2
+		summarizeBy: sum
+		sourceColumn: upi_value_crore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month_key
+		dataType: string
+		lineageTag: 3b821b01-a9a9-481a-8187-22affc1f632d
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_national_monthly_statistics = m
+		mode: import
+		source =
+				let
+				    Source = UPI_Model[fact_national_monthly_statistics],
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"source_filename", type text}, {"source_month_label", type date}, {"reporting_period", type date}, {"financial_year", type text}, {"financial_quarter", type text}, {"banks_live_on_upi_raw", type text}, {"upi_volume_mn_raw", type text}, {"upi_value_crore_raw", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

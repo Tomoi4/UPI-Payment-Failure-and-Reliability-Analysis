@@ -1,0 +1,1076 @@
+table _Measures
+	lineageTag: e610b4b6-bc73-4753-90ee-3d67f32225a0
+
+	measure 'National UPI Volume (Mn)' =
+			
+			CALCULATE (
+			    SUM ( fact_national_monthly_statistics[upi_volume_mn] ),
+			    REMOVEFILTERS ( dim_bank )
+			)
+		formatString: #,##0.00
+		displayFolder: National
+		lineageTag: d24b5777-e91d-4a7a-b4ab-c1ef437f4e70
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'National UPI Value (Crore)' =
+			CALCULATE (
+			    SUM ( fact_national_monthly_statistics[upi_value_crore] ),
+			    REMOVEFILTERS ( dim_bank )
+			)
+		formatString: #,##0.00
+		displayFolder: National
+		lineageTag: d10e57c7-61a1-5563-85b5-e2a0a2ae9993
+
+	measure 'Total Source Observations' =
+			CALCULATE ( COUNTROWS ( fact_remitter_performance ), REMOVEFILTERS ( dim_bank ) )
+			    + CALCULATE ( COUNTROWS ( fact_beneficiary_performance ), REMOVEFILTERS ( dim_bank ) )
+			    + COUNTROWS ( fact_national_monthly_statistics )
+		formatString: #,##0
+		displayFolder: Data Quality
+		lineageTag: 12475254-328d-50fe-b059-9b6a76faba91
+
+	measure 'Total Reporting Months' = DISTINCTCOUNT ( dim_month[month_key] )
+		formatString: #,##0
+		displayFolder: Data Quality
+		lineageTag: b44bfeb6-66b5-5605-a634-f904c376e300
+
+	measure 'National Volume MoM Growth' =
+			VAR CurrentIndex = SELECTEDVALUE ( dim_month[month_index] )
+			VAR PreviousVolume =
+			    CALCULATE (
+			        [National UPI Volume (Mn)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[month_index] = CurrentIndex - 1
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentIndex ),
+			        BLANK (),
+			        DIVIDE ( [National UPI Volume (Mn)] - PreviousVolume, PreviousVolume )
+			    )
+		formatString: 0.00%
+		displayFolder: National
+		lineageTag: 8f02d658-3685-518a-a2f6-97411f0bf8eb
+
+	measure 'National Value MoM Growth' =
+			VAR CurrentIndex = SELECTEDVALUE ( dim_month[month_index] )
+			VAR PreviousValue =
+			    CALCULATE (
+			        [National UPI Value (Crore)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[month_index] = CurrentIndex - 1
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( CurrentIndex ),
+			        BLANK (),
+			        DIVIDE ( [National UPI Value (Crore)] - PreviousValue, PreviousValue )
+			    )
+		formatString: 0.00%
+		displayFolder: National
+		lineageTag: 02ec10d9-aeb4-5f5d-8e9b-ef99e3b777e7
+
+	measure 'National UPI Volume FY Growth' =
+			VAR CurrentFY = SELECTEDVALUE ( dim_month[financial_year_start_year] )
+			VAR CurrentTotal =
+			    CALCULATE (
+			        [National UPI Volume (Mn)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[financial_year_start_year] = CurrentFY
+			    )
+			VAR PreviousTotal =
+			    CALCULATE (
+			        [National UPI Volume (Mn)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[financial_year_start_year] = CurrentFY - 1
+			    )
+			RETURN
+			    IF ( ISBLANK ( CurrentFY ), BLANK (), DIVIDE ( CurrentTotal - PreviousTotal, PreviousTotal ) )
+		formatString: 0.00%
+		displayFolder: National
+		lineageTag: 8a6c9032-4c5f-5b3d-b7e6-87b83e1a9ec0
+
+	measure 'National UPI Value FY Growth' =
+			VAR CurrentFY = SELECTEDVALUE ( dim_month[financial_year_start_year] )
+			VAR CurrentTotal =
+			    CALCULATE (
+			        [National UPI Value (Crore)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[financial_year_start_year] = CurrentFY
+			    )
+			VAR PreviousTotal =
+			    CALCULATE (
+			        [National UPI Value (Crore)],
+			        REMOVEFILTERS ( dim_month ),
+			        dim_month[financial_year_start_year] = CurrentFY - 1
+			    )
+			RETURN
+			    IF ( ISBLANK ( CurrentFY ), BLANK (), DIVIDE ( CurrentTotal - PreviousTotal, PreviousTotal ) )
+		formatString: 0.00%
+		displayFolder: National
+		lineageTag: dcab42cb-a98d-50d3-81c6-f70009ce9891
+
+	measure 'Remitter Source Volume (Mn)' = SUM ( fact_remitter_performance[total_volume_mn] )
+		formatString: #,##0.00
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: 3e5dad59-3462-56ac-be2d-1bf676dbac66
+
+	measure 'Remitter Eligible Volume (Mn)' =
+			CALCULATE (
+			    SUM ( fact_remitter_performance[total_volume_mn] ),
+			    KEEPFILTERS ( fact_remitter_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_remitter_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] <= 100 ),
+			    KEEPFILTERS (
+			        fact_remitter_performance[primary_percentage_sum_status]
+			            = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: dd994f4d-e3db-50cb-b13e-c6c84c7439cc
+
+	measure 'Remitter Eligible Rows' =
+			CALCULATE (
+			    COUNTROWS ( fact_remitter_performance ),
+			    KEEPFILTERS ( fact_remitter_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_remitter_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] <= 100 ),
+			    KEEPFILTERS (
+			        fact_remitter_performance[primary_percentage_sum_status]
+			            = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: c015587e-eb38-5efb-b08c-10df93b2f07f
+
+	measure 'Remitter Excluded Rows' = COUNTROWS ( fact_remitter_performance ) - [Remitter Eligible Rows]
+		formatString: #,##0
+		displayFolder: Remitter\Data Quality
+		lineageTag: 9539c4bf-910f-574f-a153-90b223c5f2d0
+
+	measure 'Remitter Eligible Volume Coverage' = DIVIDE ( [Remitter Eligible Volume (Mn)], [Remitter Source Volume (Mn)] )
+		formatString: 0.00%
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 23e8c299-789d-5d50-8c01-8898a85243f5
+
+	measure 'Beneficiary Source Volume (Mn)' = SUM ( fact_beneficiary_performance[total_volume_mn] )
+		formatString: #,##0.00
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 13b30515-9c2d-5a01-b0cf-77cf25aab47d
+
+	measure 'Beneficiary Eligible Volume (Mn)' =
+			CALCULATE (
+			    SUM ( fact_beneficiary_performance[total_volume_mn] ),
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 021a2638-3a8a-5a04-860a-bcd3901b43a3
+
+	measure 'Beneficiary Eligible Rows' =
+			CALCULATE (
+			    COUNTROWS ( fact_beneficiary_performance ),
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 238decb4-c989-5fb8-a856-09e099dbb670
+
+	measure 'Beneficiary Excluded Rows' = COUNTROWS ( fact_beneficiary_performance ) - [Beneficiary Eligible Rows]
+		formatString: #,##0
+		displayFolder: Beneficiary\Data Quality
+		lineageTag: 3e0a3bd4-c3a4-5442-81fa-1629d7c083db
+
+	measure 'Beneficiary Eligible Volume Coverage' = DIVIDE ( [Beneficiary Eligible Volume (Mn)], [Beneficiary Source Volume (Mn)] )
+		formatString: 0.00%
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: dbcf2dcf-cec4-5833-9941-20747f2611c0
+
+	measure 'Remitter Volume-Weighted Approval' =
+			DIVIDE (
+			    CALCULATE (
+			        SUMX (
+			            fact_remitter_performance,
+			            fact_remitter_performance[total_volume_mn]
+			                * fact_remitter_performance[approved_percent]
+			        ),
+			        KEEPFILTERS ( fact_remitter_performance[primary_kpi_eligible] = 1 ),
+			        KEEPFILTERS ( fact_remitter_performance[total_volume_mn] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[approved_percent] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[approved_percent] <= 100 ),
+			        KEEPFILTERS ( fact_remitter_performance[business_declined_percent] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[business_declined_percent] <= 100 ),
+			        KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] <= 100 ),
+			        KEEPFILTERS (
+			            fact_remitter_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			        )
+			    ),
+			    [Remitter Eligible Volume (Mn)]
+			)
+		formatString: 0.00"%"
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: 47bae504-6ffc-5dc4-a82c-2e069d57ea53
+
+	measure 'Remitter Volume-Weighted Business Decline' =
+			VAR EligibleRows =
+			    FILTER (
+			        fact_remitter_performance,
+			        fact_remitter_performance[primary_kpi_eligible] = 1
+			            && fact_remitter_performance[total_volume_mn] >= 0
+			            && fact_remitter_performance[approved_percent] >= 0
+			            && fact_remitter_performance[approved_percent] <= 100
+			            && fact_remitter_performance[business_declined_percent] >= 0
+			            && fact_remitter_performance[business_declined_percent] <= 100
+			            && fact_remitter_performance[technical_declined_percent] >= 0
+			            && fact_remitter_performance[technical_declined_percent] <= 100
+			            && fact_remitter_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			RETURN
+			    DIVIDE (
+			        SUMX ( EligibleRows,
+			            fact_remitter_performance[total_volume_mn]
+			                * fact_remitter_performance[business_declined_percent]
+			        ),
+			        SUMX ( EligibleRows, fact_remitter_performance[total_volume_mn] )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: 1f55daf5-e23a-5cca-87dd-8dfb04d9d1f2
+
+	measure 'Remitter Volume-Weighted Technical Decline' =
+			VAR EligibleRows =
+			    FILTER (
+			        fact_remitter_performance,
+			        fact_remitter_performance[primary_kpi_eligible] = 1
+			            && fact_remitter_performance[total_volume_mn] >= 0
+			            && fact_remitter_performance[approved_percent] >= 0
+			            && fact_remitter_performance[approved_percent] <= 100
+			            && fact_remitter_performance[business_declined_percent] >= 0
+			            && fact_remitter_performance[business_declined_percent] <= 100
+			            && fact_remitter_performance[technical_declined_percent] >= 0
+			            && fact_remitter_performance[technical_declined_percent] <= 100
+			            && fact_remitter_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			RETURN
+			    DIVIDE (
+			        SUMX ( EligibleRows,
+			            fact_remitter_performance[total_volume_mn]
+			                * fact_remitter_performance[technical_declined_percent]
+			        ),
+			        SUMX ( EligibleRows, fact_remitter_performance[total_volume_mn] )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: 6757dc86-afd7-5d79-a532-2c1c5bf48487
+
+	measure 'Beneficiary Volume-Weighted Approval' =
+			VAR EligibleRows =
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			RETURN
+			    DIVIDE (
+			        SUMX ( EligibleRows,
+			            fact_beneficiary_performance[total_volume_mn]
+			                * fact_beneficiary_performance[approved_percent]
+			        ),
+			        SUMX ( EligibleRows, fact_beneficiary_performance[total_volume_mn] )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: a36653a7-bcfa-5733-98d3-c17317441330
+
+	measure 'Beneficiary Volume-Weighted Business Decline' =
+			VAR EligibleRows =
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			RETURN
+			    DIVIDE (
+			        SUMX ( EligibleRows,
+			            fact_beneficiary_performance[total_volume_mn]
+			                * fact_beneficiary_performance[business_declined_percent]
+			        ),
+			        SUMX ( EligibleRows, fact_beneficiary_performance[total_volume_mn] )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 81d2b692-4f27-51ab-9570-d985ee9d3373
+
+	measure 'Beneficiary Volume-Weighted Technical Decline' =
+			VAR EligibleRows =
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			RETURN
+			    DIVIDE (
+			        SUMX ( EligibleRows,
+			            fact_beneficiary_performance[total_volume_mn]
+			                * fact_beneficiary_performance[technical_declined_percent]
+			        ),
+			        SUMX ( EligibleRows, fact_beneficiary_performance[total_volume_mn] )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 06c2664b-cca0-56ff-81b5-fb1aeb1f9224
+
+	measure 'Remitter Estimated Technical Declines (Mn)' =
+			CALCULATE (
+			    SUM ( fact_remitter_performance[estimated_technical_declined_transactions_mn] ),
+			    KEEPFILTERS ( fact_remitter_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_remitter_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] <= 100 ),
+			    KEEPFILTERS (
+			        fact_remitter_performance[primary_percentage_sum_status]
+			            = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Estimates
+		lineageTag: d0ce5b38-2e7c-5572-919a-ad16443b056b
+
+	measure 'Beneficiary Estimated Technical Declines (Mn)' =
+			CALCULATE (
+			    SUM ( fact_beneficiary_performance[estimated_technical_declined_transactions_mn] ),
+			    KEEPFILTERS ( fact_beneficiary_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[technical_declined_percent] <= 100 ),
+			    KEEPFILTERS (
+			        fact_beneficiary_performance[primary_percentage_sum_status]
+			            = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Beneficiary\Estimates
+		lineageTag: d22e2bb8-45b8-5748-9d69-da18d5a9fef9
+
+	measure 'Remitter Estimated Business Declines (Mn)' =
+			CALCULATE (
+			    SUM ( fact_remitter_performance[estimated_business_declined_transactions_mn] ),
+			    FILTER (
+			        fact_remitter_performance,
+			        fact_remitter_performance[primary_kpi_eligible] = 1
+			            && fact_remitter_performance[total_volume_mn] >= 0
+			            && fact_remitter_performance[approved_percent] >= 0
+			            && fact_remitter_performance[approved_percent] <= 100
+			            && fact_remitter_performance[business_declined_percent] >= 0
+			            && fact_remitter_performance[business_declined_percent] <= 100
+			            && fact_remitter_performance[technical_declined_percent] >= 0
+			            && fact_remitter_performance[technical_declined_percent] <= 100
+			            && fact_remitter_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Estimates
+		lineageTag: f65ff3f4-9bc8-58f4-bcb5-7fd6501d3406
+
+	measure 'Beneficiary Estimated Business Declines (Mn)' =
+			CALCULATE (
+			    SUM ( fact_beneficiary_performance[estimated_business_declined_transactions_mn] ),
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_kpi_eligible] = 1
+			            && fact_beneficiary_performance[total_volume_mn] >= 0
+			            && fact_beneficiary_performance[approved_percent] >= 0
+			            && fact_beneficiary_performance[approved_percent] <= 100
+			            && fact_beneficiary_performance[business_declined_percent] >= 0
+			            && fact_beneficiary_performance[business_declined_percent] <= 100
+			            && fact_beneficiary_performance[technical_declined_percent] >= 0
+			            && fact_beneficiary_performance[technical_declined_percent] <= 100
+			            && fact_beneficiary_performance[primary_percentage_sum_status]
+			                = "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Beneficiary\Estimates
+		lineageTag: 5948d132-b088-53ef-a85e-4cd1b02e7dfa
+
+	measure 'Observed-Valid Reversal Count (Mn)' =
+			CALCULATE (
+			    SUM ( fact_remitter_performance[debit_reversal_count_mn] ),
+			    KEEPFILTERS (
+			        NOT ISBLANK ( fact_remitter_performance[debit_reversal_count_mn] )
+			    ),
+			    KEEPFILTERS ( fact_remitter_performance[debit_reversal_count_mn] >= 0 ),
+			    KEEPFILTERS (
+			        NOT ISBLANK (
+			            fact_remitter_performance[debit_reversal_success_percent]
+			        )
+			    ),
+			    KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] <= 100 ),
+			    KEEPFILTERS (
+			        NOT CONTAINSSTRING (
+			            fact_remitter_performance[debit_reversal_count_mn_raw], "%"
+			        )
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: ddb97c45-c115-5b64-8823-8d2036c4e27f
+
+	measure 'Observed-Valid Reversal Rows' =
+			CALCULATE (
+			    COUNTROWS ( fact_remitter_performance ),
+			    FILTER (
+			        fact_remitter_performance,
+			        NOT ISBLANK ( fact_remitter_performance[debit_reversal_count_mn] )
+			            && fact_remitter_performance[debit_reversal_count_mn] >= 0
+			            && NOT ISBLANK (
+			                fact_remitter_performance[debit_reversal_success_percent]
+			            )
+			            && fact_remitter_performance[debit_reversal_success_percent] >= 0
+			            && fact_remitter_performance[debit_reversal_success_percent] <= 100
+			            && NOT CONTAINSSTRING (
+			                fact_remitter_performance[debit_reversal_count_mn_raw], "%"
+			            )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 636bc106-518f-5935-9360-b7c86571e78a
+
+	measure 'Review-Gated Reversal Count (Mn)' =
+			CALCULATE (
+			    [Observed-Valid Reversal Count (Mn)],
+			    FILTER (
+			        fact_remitter_performance,
+			        NOT CONTAINSSTRING (
+			            fact_remitter_performance[quality_flags_text],
+			            "reversal_success_month_iqr_outlier"
+			        )
+			    )
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 14a4b084-9c24-555e-9df5-153435064a3c
+
+	measure 'Review-Gated Reversal Rows' =
+			CALCULATE (
+			    [Observed-Valid Reversal Rows],
+			    FILTER (
+			        fact_remitter_performance,
+			        NOT CONTAINSSTRING (
+			            fact_remitter_performance[quality_flags_text],
+			            "reversal_success_month_iqr_outlier"
+			        )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 7b0c806d-1fb2-5381-a8f2-3c855b2c9229
+
+	measure 'Observed-Valid Reversal Success' =
+			DIVIDE (
+			    CALCULATE (
+			        SUMX (
+			            fact_remitter_performance,
+			            fact_remitter_performance[debit_reversal_count_mn]
+			                * fact_remitter_performance[debit_reversal_success_percent]
+			        ),
+			        KEEPFILTERS (
+			            NOT ISBLANK ( fact_remitter_performance[debit_reversal_count_mn] )
+			        ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_count_mn] >= 0 ),
+			        KEEPFILTERS (
+			            NOT ISBLANK (
+			                fact_remitter_performance[debit_reversal_success_percent]
+			            )
+			        ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] <= 100 ),
+			        KEEPFILTERS (
+			            NOT CONTAINSSTRING (
+			                fact_remitter_performance[debit_reversal_count_mn_raw], "%"
+			            )
+			        )
+			    ),
+			    [Observed-Valid Reversal Count (Mn)]
+			)
+		formatString: 0.00"%"
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: a313d1de-20cb-598a-876a-288d73ba3b27
+
+	measure 'Review-Gated Reversal Success' =
+			DIVIDE (
+			    CALCULATE (
+			        SUMX (
+			            fact_remitter_performance,
+			            fact_remitter_performance[debit_reversal_count_mn]
+			                * fact_remitter_performance[debit_reversal_success_percent]
+			        ),
+			        KEEPFILTERS (
+			            NOT ISBLANK ( fact_remitter_performance[debit_reversal_count_mn] )
+			        ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_count_mn] >= 0 ),
+			        KEEPFILTERS (
+			            NOT ISBLANK (
+			                fact_remitter_performance[debit_reversal_success_percent]
+			            )
+			        ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] >= 0 ),
+			        KEEPFILTERS ( fact_remitter_performance[debit_reversal_success_percent] <= 100 ),
+			        KEEPFILTERS (
+			            NOT CONTAINSSTRING (
+			                fact_remitter_performance[debit_reversal_count_mn_raw], "%"
+			            )
+			        ),
+			        KEEPFILTERS (
+			            NOT CONTAINSSTRING (
+			                fact_remitter_performance[quality_flags_text],
+			                "reversal_success_month_iqr_outlier"
+			            )
+			        )
+			    ),
+			    CALCULATE (
+			        [Observed-Valid Reversal Count (Mn)],
+			        KEEPFILTERS (
+			            NOT CONTAINSSTRING (
+			                fact_remitter_performance[quality_flags_text],
+			                "reversal_success_month_iqr_outlier"
+			            )
+			        )
+			    )
+			)
+		formatString: 0.00"%"
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 49096fc0-f3d5-5e2a-a0ee-27ef3f6b01e7
+
+	measure 'Reversal KPI Difference (pp)' =
+			VAR LeftValue = [Review-Gated Reversal Success]
+			VAR RightValue = [Observed-Valid Reversal Success]
+			RETURN
+			    IF ( NOT ISBLANK ( LeftValue ) && NOT ISBLANK ( RightValue ), LeftValue - RightValue )
+		formatString: 0.00" pp"
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: d4682750-7cce-5896-91c8-8c565cfb5d61
+
+	measure 'Remitter Eligible Reporting Months' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_remitter_performance[month_key] ),
+			    REMOVEFILTERS ( dim_month ),
+			    KEEPFILTERS ( fact_remitter_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_remitter_performance[primary_percentage_sum_status]
+			        = "within_rounding_tolerance" ),
+			    KEEPFILTERS ( fact_remitter_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_remitter_performance[technical_declined_percent] <= 100 )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 92815993-41bc-5cd1-b843-57850815341b
+
+	measure 'Remitter Reporting-Month Coverage' = DIVIDE ( [Remitter Eligible Reporting Months], COUNTROWS ( ALL ( dim_month ) ) )
+		formatString: 0.00%
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 86a15a3c-d90c-5929-8822-804eb31e468e
+
+	measure 'Remitter Monthly Technical Benchmark' =
+			IF (
+			    ISFILTERED ( fact_remitter_performance ),
+			    CALCULATE (
+			        [Remitter Volume-Weighted Technical Decline],
+			        REMOVEFILTERS ( fact_remitter_performance ),
+			        REMOVEFILTERS ( dim_bank ),
+			        TREATAS ( VALUES ( fact_remitter_performance[month_key] ), dim_month[month_key] )
+			    ),
+			    CALCULATE (
+			        [Remitter Volume-Weighted Technical Decline],
+			        REMOVEFILTERS ( dim_bank )
+			    )
+			)
+		formatString: 0.00"%"
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 94d79f25-1078-5923-a4cf-26f9c1d9496b
+
+	measure 'Remitter Gap to Monthly Benchmark (pp)' =
+			VAR LeftValue = [Remitter Volume-Weighted Technical Decline]
+			VAR RightValue = [Remitter Monthly Technical Benchmark]
+			RETURN
+			    IF ( NOT ISBLANK ( LeftValue ) && NOT ISBLANK ( RightValue ), LeftValue - RightValue )
+		formatString: 0.00" pp"
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 3a702278-5546-537a-854d-634244f943ef
+
+	measure 'Beneficiary Eligible Reporting Months' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_beneficiary_performance[month_key] ),
+			    REMOVEFILTERS ( dim_month ),
+			    KEEPFILTERS ( fact_beneficiary_performance[primary_kpi_eligible] = 1 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[primary_percentage_sum_status]
+			        = "within_rounding_tolerance" ),
+			    KEEPFILTERS ( fact_beneficiary_performance[total_volume_mn] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[approved_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[approved_percent] <= 100 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[business_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[business_declined_percent] <= 100 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[technical_declined_percent] >= 0 ),
+			    KEEPFILTERS ( fact_beneficiary_performance[technical_declined_percent] <= 100 )
+			)
+		formatString: #,##0
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 113a3fad-5bc2-5265-a944-810b62acb1c5
+
+	measure 'Beneficiary Reporting-Month Coverage' =
+			DIVIDE (
+			    [Beneficiary Eligible Reporting Months],
+			    COUNTROWS ( ALL ( dim_month ) )
+			)
+		formatString: 0.00%
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: c119224f-4d02-5742-9c05-30244ec9556d
+
+	measure 'Beneficiary Monthly Technical Benchmark' =
+			IF (
+			    ISFILTERED ( fact_beneficiary_performance ),
+			    CALCULATE (
+			        [Beneficiary Volume-Weighted Technical Decline],
+			        REMOVEFILTERS ( fact_beneficiary_performance ),
+			        REMOVEFILTERS ( dim_bank ),
+			        TREATAS ( VALUES ( fact_beneficiary_performance[month_key] ), dim_month[month_key] )
+			    ),
+			    CALCULATE (
+			        [Beneficiary Volume-Weighted Technical Decline],
+			        REMOVEFILTERS ( dim_bank )
+			    )
+			)
+		formatString: 0.00"%"
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: d203fc49-390d-538f-88e2-0ee5f63aeb53
+
+	measure 'Beneficiary Gap to Monthly Benchmark (pp)' =
+			VAR LeftValue = [Beneficiary Volume-Weighted Technical Decline]
+			VAR RightValue = [Beneficiary Monthly Technical Benchmark]
+			RETURN
+			    IF ( NOT ISBLANK ( LeftValue ) && NOT ISBLANK ( RightValue ), LeftValue - RightValue )
+		formatString: 0.00" pp"
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 97c1536b-fd95-5937-a8b7-845b3b1f4872
+
+	measure 'Remitter Technical Decline Monthly StdDev (pp)' =
+			VAR MonthlyRates =
+			    ADDCOLUMNS (
+			        VALUES ( dim_month[month_key] ),
+			        "MonthlyRate", [Remitter Volume-Weighted Technical Decline]
+			    )
+			RETURN
+			    STDEVX.P (
+			        FILTER ( MonthlyRates, NOT ISBLANK ( [MonthlyRate] ) ),
+			        [MonthlyRate]
+			    )
+		formatString: 0.00" pp"
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: 11cf8bb0-393a-5189-8a0b-84cff28e5049
+
+	measure 'Beneficiary Technical Decline Monthly StdDev (pp)' =
+			VAR MonthlyRates =
+			    ADDCOLUMNS (
+			        VALUES ( dim_month[month_key] ),
+			        "MonthlyRate", [Beneficiary Volume-Weighted Technical Decline]
+			    )
+			RETURN
+			    STDEVX.P (
+			        FILTER ( MonthlyRates, NOT ISBLANK ( [MonthlyRate] ) ),
+			        [MonthlyRate]
+			    )
+		formatString: 0.00" pp"
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 5d802934-2a0c-5275-b871-a39a6e4537d1
+
+	measure 'Remitter Top 50 List Months' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_remitter_performance[month_key] ),
+			    REMOVEFILTERS ( dim_month )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 6fe8f05f-e961-565e-96be-c470d08742c0
+
+	measure 'Remitter Top 50 List Coverage' = DIVIDE ( [Remitter Top 50 List Months], COUNTROWS ( ALL ( dim_month ) ) )
+		formatString: 0.00%
+		displayFolder: Remitter\Bank Performance
+		lineageTag: c92eefcf-1fe3-5e17-b38e-98099f2fc98f
+
+	measure 'Beneficiary Top 50 List Months' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_beneficiary_performance[month_key] ),
+			    REMOVEFILTERS ( dim_month )
+			)
+		formatString: #,##0
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: d74a6ffe-d7b2-5907-8e61-43df0d3a6358
+
+	measure 'Beneficiary Top 50 List Coverage' = DIVIDE ( [Beneficiary Top 50 List Months], COUNTROWS ( ALL ( dim_month ) ) )
+		formatString: 0.00%
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 4197f1c9-48b5-5025-bba6-6961cd36a64c
+
+	measure 'Remitter Technical-Decline Rank (18m minimum)' =
+			VAR CurrentRate = [Remitter Volume-Weighted Technical Decline]
+			VAR Candidates =
+			    FILTER (
+			        CALCULATETABLE ( ALL ( dim_bank ), REMOVEFILTERS ( dim_bank ) ),
+			        dim_bank[participant_role] = "remitter"
+			            && [Remitter Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [Remitter Volume-Weighted Technical Decline] )
+			    )
+			RETURN
+			    IF (
+			        CALCULATE ( HASONEVALUE ( dim_bank[bank_id] ), KEEPFILTERS ( dim_bank[participant_role] = "remitter" ) )
+			            && [Remitter Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( CurrentRate ),
+			        RANKX ( Candidates, ROUND ( [Remitter Volume-Weighted Technical Decline], 10 ), ROUND ( CurrentRate, 10 ), ASC, DENSE )
+			    )
+		formatString: #,##0
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 338d9469-cbc1-56df-b6a9-e0a6c9e87a4b
+
+	measure 'Beneficiary Technical-Decline Rank (18m minimum)' =
+			VAR CurrentRate = [Beneficiary Volume-Weighted Technical Decline]
+			VAR Candidates =
+			    FILTER (
+			        CALCULATETABLE ( ALL ( dim_bank ), REMOVEFILTERS ( dim_bank ) ),
+			        dim_bank[participant_role] = "beneficiary"
+			            && [Beneficiary Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [Beneficiary Volume-Weighted Technical Decline] )
+			    )
+			RETURN
+			    IF (
+			        CALCULATE ( HASONEVALUE ( dim_bank[bank_id] ), KEEPFILTERS ( dim_bank[participant_role] = "beneficiary" ) )
+			            && [Beneficiary Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( CurrentRate ),
+			        RANKX ( Candidates, ROUND ( [Beneficiary Volume-Weighted Technical Decline], 10 ), ROUND ( CurrentRate, 10 ), ASC, DENSE )
+			    )
+		formatString: #,##0
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 01b32b6e-c1ed-5c02-bef4-95c7af2454ed
+
+	measure 'Remitter Estimated Technical Contribution %' =
+			DIVIDE (
+			    [Remitter Estimated Technical Declines (Mn)],
+			    CALCULATE (
+			        [Remitter Estimated Technical Declines (Mn)],
+			        REMOVEFILTERS ( dim_bank )
+			    )
+			)
+		formatString: 0.00%
+		displayFolder: Remitter\Estimates
+		lineageTag: dd25324e-8b3f-52fc-bd6c-ba62d7b17c7c
+
+	measure 'Beneficiary Estimated Technical Contribution %' =
+			DIVIDE (
+			    [Beneficiary Estimated Technical Declines (Mn)],
+			    CALCULATE (
+			        [Beneficiary Estimated Technical Declines (Mn)],
+			        REMOVEFILTERS ( dim_bank )
+			    )
+			)
+		formatString: 0.00%
+		displayFolder: Beneficiary\Estimates
+		lineageTag: b8683ee0-41de-58f0-83cc-71f690bfd339
+
+	measure 'Remitter Cumulative Technical Contribution %' =
+			VAR CurrentContribution = [Remitter Pareto Technical Declines (Mn)]
+			VAR CurrentBank = CALCULATE ( SELECTEDVALUE ( dim_bank[bank_name_key] ), KEEPFILTERS ( dim_bank[participant_role] = "remitter" ) )
+			VAR Candidates =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( dim_bank ), "BankContribution", [Remitter Estimated Technical Declines (Mn)] ),
+			        dim_bank[participant_role] = "remitter"
+			            && [Remitter Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [BankContribution] )
+			    )
+			VAR CumulativeContribution =
+			    SUMX (
+			        FILTER (
+			            Candidates,
+			            [BankContribution] > CurrentContribution
+			                || ( [BankContribution] = CurrentContribution && dim_bank[bank_name_key] <= CurrentBank )
+			        ),
+			        [BankContribution]
+			    )
+			VAR EligibleRoleTotal = SUMX ( Candidates, [BankContribution] )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentContribution ), DIVIDE ( CumulativeContribution, EligibleRoleTotal ) )
+		formatString: 0.00%
+		displayFolder: Remitter\Bank Performance
+		lineageTag: ed2f83f8-5ee0-58ca-902d-0af53809c45b
+
+	measure 'Beneficiary Cumulative Technical Contribution %' =
+			VAR CurrentContribution = [Beneficiary Pareto Technical Declines (Mn)]
+			VAR CurrentBank = CALCULATE ( SELECTEDVALUE ( dim_bank[bank_name_key] ), KEEPFILTERS ( dim_bank[participant_role] = "beneficiary" ) )
+			VAR Candidates =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( dim_bank ), "BankContribution", [Beneficiary Estimated Technical Declines (Mn)] ),
+			        dim_bank[participant_role] = "beneficiary"
+			            && [Beneficiary Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [BankContribution] )
+			    )
+			VAR CumulativeContribution =
+			    SUMX (
+			        FILTER (
+			            Candidates,
+			            [BankContribution] > CurrentContribution
+			                || ( [BankContribution] = CurrentContribution && dim_bank[bank_name_key] <= CurrentBank )
+			        ),
+			        [BankContribution]
+			    )
+			VAR EligibleRoleTotal = SUMX ( Candidates, [BankContribution] )
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentContribution ), DIVIDE ( CumulativeContribution, EligibleRoleTotal ) )
+		formatString: 0.00%
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 5e28218b-0833-5fe3-aee8-3274733cc810
+
+	measure 'Remitter Rolling 3-Month Technical Decline' =
+			VAR LastIndex = SELECTEDVALUE ( dim_month[month_index] )
+			VAR WindowMonths =
+			    FILTER (
+			        ALL ( dim_month ),
+			        dim_month[month_index] >= LastIndex - 2
+			            && dim_month[month_index] <= LastIndex
+			    )
+			VAR AvailableMonths =
+			    COUNTROWS ( FILTER ( WindowMonths, [Remitter Eligible Volume (Mn)] > 0 ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( LastIndex ) && AvailableMonths = 3,
+			        CALCULATE ( [Remitter Volume-Weighted Technical Decline], WindowMonths )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Remitter\Primary KPIs
+		lineageTag: d1d44f8f-2f70-52e0-8fdb-7bbe47b87a4d
+
+	measure 'Beneficiary Rolling 3-Month Technical Decline' =
+			VAR LastIndex = SELECTEDVALUE ( dim_month[month_index] )
+			VAR WindowMonths =
+			    FILTER (
+			        ALL ( dim_month ),
+			        dim_month[month_index] >= LastIndex - 2
+			            && dim_month[month_index] <= LastIndex
+			    )
+			VAR AvailableMonths =
+			    COUNTROWS ( FILTER ( WindowMonths, [Beneficiary Eligible Volume (Mn)] > 0 ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( LastIndex ) && AvailableMonths = 3,
+			        CALCULATE ( [Beneficiary Volume-Weighted Technical Decline], WindowMonths )
+			    )
+		formatString: 0.00"%"
+		displayFolder: Beneficiary\Primary KPIs
+		lineageTag: 91ab67ea-c9d1-5c67-a8df-75f1a605843d
+
+	measure 'Remitter Missing Reversal Counts' =
+			CALCULATE (
+			    COUNTROWS ( fact_remitter_performance ),
+			    FILTER (
+			        fact_remitter_performance,
+			        ISBLANK ( fact_remitter_performance[debit_reversal_count_mn] )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 55be1b31-a6a5-5959-b11f-ef29f9071d0a
+
+	measure 'Remitter Missing Reversal Success Values' =
+			CALCULATE (
+			    COUNTROWS ( fact_remitter_performance ),
+			    FILTER (
+			        fact_remitter_performance,
+			        ISBLANK ( fact_remitter_performance[debit_reversal_success_percent] )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Remitter\Debit Reversals
+		lineageTag: 028ad7d8-a941-5dae-80e2-ae1db60e08af
+
+	measure 'Beneficiary Primary-Rate Exceptions' =
+			CALCULATE (
+			    COUNTROWS ( fact_beneficiary_performance ),
+			    FILTER (
+			        fact_beneficiary_performance,
+			        fact_beneficiary_performance[primary_percentage_sum_status]
+			            <> "within_rounding_tolerance"
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Beneficiary\Data Quality
+		lineageTag: 384b452b-4d59-5d8c-8f43-e3d1347ddc9d
+
+	measure 'Beneficiary 124.22% Source Values' =
+			CALCULATE (
+			    COUNTROWS ( fact_beneficiary_performance ),
+			    fact_beneficiary_performance[approved_percent_raw] = "124.22%"
+			)
+		formatString: #,##0
+		displayFolder: Beneficiary\Data Quality
+		lineageTag: 78aba395-a857-5932-8c7a-205a23aac28d
+
+	measure 'Remitter Pareto Technical Declines (Mn)' =
+			IF (
+			    CALCULATE ( HASONEVALUE ( dim_bank[bank_id] ), KEEPFILTERS ( dim_bank[participant_role] = "remitter" ) )
+			        && [Remitter Eligible Reporting Months] >= 18,
+			    [Remitter Estimated Technical Declines (Mn)]
+			)
+		formatString: #,##0.00
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 79ed6a23-e6bc-41a9-8a01-f1a82767eeb1
+
+	measure 'Remitter Pareto Bank Order' =
+			VAR CurrentContribution = [Remitter Pareto Technical Declines (Mn)]
+			VAR CurrentBank = CALCULATE ( SELECTEDVALUE ( dim_bank[bank_name_key] ), KEEPFILTERS ( dim_bank[participant_role] = "remitter" ) )
+			VAR Candidates =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( dim_bank ), "BankContribution", [Remitter Estimated Technical Declines (Mn)] ),
+			        dim_bank[participant_role] = "remitter"
+			            && [Remitter Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [BankContribution] )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentContribution ),
+			        1 + COUNTROWS ( FILTER ( Candidates, [BankContribution] > CurrentContribution
+			                || ( [BankContribution] = CurrentContribution && dim_bank[bank_name_key] < CurrentBank ) ) )
+			    )
+		formatString: #,##0
+		displayFolder: Remitter\Bank Performance
+		lineageTag: 16e76fc5-31a0-4642-ab32-973b9a490916
+
+	measure 'Beneficiary Pareto Technical Declines (Mn)' =
+			IF (
+			    CALCULATE ( HASONEVALUE ( dim_bank[bank_id] ), KEEPFILTERS ( dim_bank[participant_role] = "beneficiary" ) )
+			        && [Beneficiary Eligible Reporting Months] >= 18,
+			    [Beneficiary Estimated Technical Declines (Mn)]
+			)
+		formatString: #,##0.00
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: a791c167-53ee-45bf-96f0-3ee933f10754
+
+	measure 'Beneficiary Pareto Bank Order' =
+			VAR CurrentContribution = [Beneficiary Pareto Technical Declines (Mn)]
+			VAR CurrentBank = CALCULATE ( SELECTEDVALUE ( dim_bank[bank_name_key] ), KEEPFILTERS ( dim_bank[participant_role] = "beneficiary" ) )
+			VAR Candidates =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( dim_bank ), "BankContribution", [Beneficiary Estimated Technical Declines (Mn)] ),
+			        dim_bank[participant_role] = "beneficiary"
+			            && [Beneficiary Eligible Reporting Months] >= 18
+			            && NOT ISBLANK ( [BankContribution] )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentContribution ),
+			        1 + COUNTROWS ( FILTER ( Candidates, [BankContribution] > CurrentContribution
+			                || ( [BankContribution] = CurrentContribution && dim_bank[bank_name_key] < CurrentBank ) ) )
+			    )
+		formatString: #,##0
+		displayFolder: Beneficiary\Bank Performance
+		lineageTag: 88fc172f-252e-4c45-bb5c-52909fc06814
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4d19b62-e0cc-45c1-9bb1-a0aa661bff25
+		summarizeBy: sum
+		sourceColumn: Placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Placeholder", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

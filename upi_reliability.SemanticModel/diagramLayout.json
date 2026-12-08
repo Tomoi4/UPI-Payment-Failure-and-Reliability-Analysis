@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 97.966271210230545,
+        "y": 28.4418206739379
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 677.31589307716877,
+            "y": 74.680823647019224
+          },
+          "nodeIndex": "dim_bank",
+          "nodeLineageTag": "9af258ff-5a81-48ef-a9c3-d7f9073bdd4d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.5307829896592,
+            "y": 506.59318169245034
+          },
+          "nodeIndex": "dim_month",
+          "nodeLineageTag": "eac6b6e9-e92e-4bb8-8572-dbab889e9211",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.18634190562295,
+            "y": -50
+          },
+          "nodeIndex": "fact_beneficiary_performance",
+          "nodeLineageTag": "24a19b9e-36e8-4de3-8677-b4d9baca8f2b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 155.32337255179516
+          },
+          "nodeIndex": "fact_national_monthly_statistics",
+          "nodeLineageTag": "1280d832-cdf4-4ac3-a60f-73c8c2929c66",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 468.18622174265323,
+            "y": 303.71186948344041
+          },
+          "nodeIndex": "fact_remitter_performance",
+          "nodeLineageTag": "02f7cc16-afa8-4cde-94c9-39f3b2c1fda6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 911.31589307716877,
+            "y": 362.29659084622517
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "e610b4b6-bc73-4753-90ee-3d67f32225a0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234059,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
