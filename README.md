@@ -54,23 +54,6 @@ The analysis evaluates transaction reliability, bank-level technical performance
 ### 5. Data Quality & Coverage
 ![Data Quality and Coverage](screenshots/05_data_quality_coverage.png)
 
-## Tools & Technologies
-
-- Python
-- SQL / MySQL
-- Power BI Desktop
-- Pandas
-- NumPy
-
-## Skills Demonstrated
-
-- Data cleaning and transformation
-- Exploratory data analysis
-- SQL-based analytical queries
-- KPI and performance analysis
-- Statistical analysis
-- Data visualisation
-- Business reporting and insight communication
 
 ## Limitation
 
