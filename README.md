@@ -25,6 +25,10 @@ The analysis evaluates transaction reliability, bank-level technical performance
 - Coverage: 24 monthly reporting periods
 - Data type: Aggregate remitter and beneficiary bank-level performance data
 
+## Analytical Scope
+
+The analysis focuses on aggregate bank-level UPI performance metrics, including transaction approvals, business declines, technical declines, debit reversal outcomes, and data quality reporting. The project evaluates ecosystem reliability trends and benchmark performance across participating banks over a 24‑month reporting period.
+
 ## Key Outcomes
 
 - Analysed 24 months of UPI transaction performance data.
@@ -72,15 +76,15 @@ The analysis evaluates transaction reliability, bank-level technical performance
 ```mermaid
 flowchart TB
 
-A[NPCI Monthly Bank-Level UPI Reports]
+A[NPCI Monthly UPI Reports]
 
-A --> B[Python Cleaning & Validation]
+A --> B[Python Data Cleaning & Validation]
 
-B --> C[Data Transformation]
+B --> C[Data Transformation & KPI Creation]
 
 C --> D[SQL Analysis]
 
-D --> E[Power BI Semantic Model]
+D --> E[Power BI Data Model]
 
 E --> F[Executive Overview]
 E --> G[Transaction Reliability]
