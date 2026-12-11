@@ -18,6 +18,23 @@ The project uses Python, SQL and Power BI to prepare, analyse and visualise mont
 
 The analysis evaluates transaction reliability, bank-level technical performance, reversal outcomes and reporting completeness through an interactive five-page Power BI dashboard.
 
+## Key Outcomes
+
+- Analysed 24 months of UPI transaction performance data.
+- Evaluated approval rates, business declines, and technical failures.
+- Compared reliability performance across participating banks.
+- Analysed debit reversal trends and customer impact.
+- Assessed reporting completeness and data quality.
+- Built a five-page interactive Power BI dashboard for stakeholder reporting.
+
+## Key Insights
+
+- Approval rates remained consistently high across most reporting periods.
+- Technical decline rates varied significantly between banks.
+- Certain institutions contributed disproportionately to total technical failures.
+- Debit reversal performance differed across participating banks.
+- Data quality coverage varied across monthly reporting periods.
+
 ## Data Source
 
 - Source: National Payments Corporation of India (NPCI)
@@ -27,7 +44,31 @@ The analysis evaluates transaction reliability, bank-level technical performance
 
 ## Project Architecture
 
-**NPCI Monthly Reports → Python Data Preparation and Analysis → SQL Analysis → Power BI Dashboard → Business Insights**
+```mermaid
+flowchart TB
+
+A[NPCI Monthly Bank-Level UPI Reports]
+
+A --> B[Python Cleaning & Validation]
+
+B --> C[Data Transformation]
+
+C --> D[SQL Analysis]
+
+D --> E[Power BI Semantic Model]
+
+E --> F[Executive Overview]
+E --> G[Transaction Reliability]
+E --> H[Bank Performance]
+E --> I[Debit Reversal Analysis]
+E --> J[Data Quality & Coverage]
+
+F --> K[UPI Reliability Insights]
+G --> K
+H --> K
+I --> K
+J --> K
+```
 
 ## Dashboard Overview
 
