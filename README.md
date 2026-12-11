@@ -18,6 +18,13 @@ The project uses Python, SQL and Power BI to prepare, analyse and visualise mont
 
 The analysis evaluates transaction reliability, bank-level technical performance, reversal outcomes and reporting completeness through an interactive five-page Power BI dashboard.
 
+## Data Source
+
+- Source: National Payments Corporation of India (NPCI)
+- Reporting period: April 2024 – March 2026
+- Coverage: 24 monthly reporting periods
+- Data type: Aggregate remitter and beneficiary bank-level performance data
+
 ## Key Outcomes
 
 - Analysed 24 months of UPI transaction performance data.
@@ -35,12 +42,30 @@ The analysis evaluates transaction reliability, bank-level technical performance
 - Debit reversal performance differed across participating banks.
 - Data quality coverage varied across monthly reporting periods.
 
-## Data Source
+## Dashboard Overview
 
-- Source: National Payments Corporation of India (NPCI)
-- Reporting period: April 2024 – March 2026
-- Coverage: 24 monthly reporting periods
-- Data type: Aggregate remitter and beneficiary bank-level performance data
+1. **Executive Overview:** UPI transaction volume, value and overall ecosystem performance.
+2. **Transaction Reliability:** Approval rates, business declines, technical declines and monthly trends.
+3. **Bank Performance:** Bank benchmarking, technical reliability rankings and technical decline contribution.
+4. **Debit Reversal Analysis:** Reversal volumes, success rates and review observations.
+5. **Data Quality & Coverage:** Reporting completeness, missing values, exceptions and source coverage.
+
+## Dashboard Preview
+
+### 1. Executive Overview
+![Executive Overview](screenshots/01_executive_overview.png)
+
+### 2. Transaction Reliability
+![Transaction Reliability](screenshots/02_transaction_reliability.png)
+
+### 3. Bank Performance
+![Bank Performance](screenshots/03_bank_performance.png)
+
+### 4. Debit Reversal Analysis
+![Debit Reversal Analysis](screenshots/04_debit_reversal_analysis.png)
+
+### 5. Data Quality & Coverage
+![Data Quality and Coverage](screenshots/05_data_quality_coverage.png)
 
 ## Project Architecture
 
@@ -70,32 +95,20 @@ I --> K
 J --> K
 ```
 
-## Dashboard Overview
-
-1. **Executive Overview:** UPI transaction volume, value and overall ecosystem performance.
-2. **Transaction Reliability:** Approval rates, business declines, technical declines and monthly trends.
-3. **Bank Performance:** Bank benchmarking, technical reliability rankings and technical decline contribution.
-4. **Debit Reversal Analysis:** Reversal volumes, success rates and review observations.
-5. **Data Quality & Coverage:** Reporting completeness, missing values, exceptions and source coverage.
-
-## Dashboard Preview
-
-### 1. Executive Overview
-![Executive Overview](screenshots/01_executive_overview.png)
-
-### 2. Transaction Reliability
-![Transaction Reliability](screenshots/02_transaction_reliability.png)
-
-### 3. Bank Performance
-![Bank Performance](screenshots/03_bank_performance.png)
-
-### 4. Debit Reversal Analysis
-![Debit Reversal Analysis](screenshots/04_debit_reversal_analysis.png)
-
-### 5. Data Quality & Coverage
-![Data Quality and Coverage](screenshots/05_data_quality_coverage.png)
-
-
 ## Limitation
 
 The analysis uses aggregate monthly bank-level reporting data. It does not contain individual customer or transaction-level records and cannot establish individual transaction failure reasons or actual customer-level financial impact.
+
+## References
+
+- National Payments Corporation of India (NPCI): https://www.npci.org.in
+
+- NPCI UPI Product Statistics and Reports: https://www.npci.org.in/what-we-do/upi/product-statistics
+
+- Microsoft Power BI Documentation: https://learn.microsoft.com/power-bi/
+
+- Python Documentation: https://docs.python.org/3/
+
+- Pandas Documentation: https://pandas.pydata.org/docs/
+
+- SQL Documentation: https://dev.mysql.com/doc/
